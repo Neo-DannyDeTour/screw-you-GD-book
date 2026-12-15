@@ -5,8 +5,18 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english,russian]{babel}
 \usepackage{xcolor} % Пакет для работы с цветами
-\usepackage{hyperref} % Пакет для создания ссылок
 \usepackage{float}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% Пакеты для форматирования и графики
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\usepackage{hyperref} % Пакет для создания ссылок (подключается после float/geometry)
 
 % Настройка гиперссылок (убираем рамки, делаем аккуратные цвета)
 \hypersetup{
@@ -26,17 +36,40 @@
     \newpage % Переход на новую страницу
 }
 
+% Цвета для эскизных заглушек иллюстраций
+\definecolor{sketchpaper}{HTML}{FAF6EC}
+\definecolor{sketchborder}{HTML}{7A7468}
+\definecolor{sketchaccent}{HTML}{C65D47}
+
+% Команда для вставки широких полос геймплейных битов (с эскизной заглушкой для незавершённых полос)
+\newcommand{\beatfigure}[4][1.0\textwidth]{%
+    \begin{figure}[htbp]
+        \centering
+        \IfFileExists{#2}{%
+            \includegraphics[width=#1]{#2}%
+        }{%
+            \begin{tikzpicture}
+                \filldraw[fill=sketchpaper, draw=sketchborder, line width=0.6pt, rounded corners=2pt]
+                    (0,0) rectangle (0.99\textwidth, 3.6cm);
+                \draw[sketchborder, line width=0.5pt] (0.03\textwidth, 0.75cm) rectangle (0.31\textwidth, 3.30cm);
+                \draw[sketchborder, line width=0.5pt] (0.355\textwidth, 0.75cm) rectangle (0.635\textwidth, 3.30cm);
+                \draw[sketchborder, line width=0.5pt] (0.68\textwidth, 0.75cm) rectangle (0.96\textwidth, 3.30cm);
+                \draw[->, sketchaccent, line width=1.1pt] (0.315\textwidth, 2.02cm) -- (0.350\textwidth, 2.02cm);
+                \draw[->, sketchaccent, line width=1.1pt] (0.640\textwidth, 2.02cm) -- (0.675\textwidth, 2.02cm);
+                \node[sketchborder, font=\small\itshape] at (0.495\textwidth, 0.38cm)
+                    {Иллюстрация в работе (3-кадровая изометрическая раскадровка)};
+            \end{tikzpicture}%
+        }%
+        \caption{#3}
+        \label{#4}
+    \end{figure}%
+}
+
 % Переопределение стандартных слов
 \addto\captionsrussian{
   \renewcommand{\contentsname}{Содержание} % Меняет "Contents" / "Оглавление" на "Содержание"
   \renewcommand{\chaptername}{Претензия}   % Меняет "Chapter" на "Претензия"
 }
-
-% Пакеты для форматирования и графики
-\usepackage{geometry}
-\geometry{a4paper, margin=1in}
-\usepackage{graphicx}
-\usepackage{tikz}
 
 % Метаданные книги
 \title{Хамский Гейм-Дизайн}
@@ -46,6 +79,7 @@
 \begin{document}
 
 % --- COVER PAGE (TIKZ FIX) ---
+\hypersetup{pageanchor=false}
 \begin{titlepage}
     \thispagestyle{empty} % Removes page number
 
@@ -57,173 +91,46 @@
         };
     \end{tikzpicture}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 % -----------------------------
 
-% 4. Restore standard margins (e.g., 1in) for the rest of the book
+% Restore standard margins (1in) for the rest of the book
 \restoregeometry
 % --------------------------
 
 \maketitle
 
-% --- ВВЕДЕНИЕ ---
-\chapter*{Введение} % Звездочка (*) убирает слово "Претензия" и номер
-\addcontentsline{toc}{chapter}{Введение} % Эта команда принудительно добавляет "Введение" в Содержание
+\tableofcontents
 
-\noindent Индустрия вомгле!\\[1.5em] % Перенос строки + увеличенный вертикальный отступ
-\noindent Нам никто не поможет.\\
-\noindent Спасение утопающих - дело рук самих утопающих.\\ % Обычный перенос
-Готэм! Возьми власть. Возьми власть над своим городом.\\[1.5em]
-Кто я? Такой же Вася как и вы.\\ % Здесь тоже можно сделать отступ побольше для драматической паузы
-Я просто хотел играть в игры и смотреть Звездные Войны, но когда Дрисней выпустил Последних Джедаев и не извинился - меня начали терзать смутные сомнения.\\
-Когда Нил Дракман выпустил Лезбуху 2 - это стало объявлением войны.\\
-С 2020-го года я живу на военном положении и мы еще посмотрим кто тут прав.\\
-На их стороне деньги, разРАБЫ и ЖурнаШЛЮХИ.\\
-На нашей - только мы.\\[1.5em]
-Некотороые говорят, что \href{https://www.gamedeveloper.com/business/-gamers-don-t-have-to-be-your-audience-gamers-are-over-}{Gamers are over.}\\
-Gamers еще даже не начинали!\\[1.5em]
-Данная книга представляет собой компиляцию моих статей с DTF и иных мест.\\
-Мне не важно, как именно вы позиционируете мою книгу онлайн - я просто хочу, чтобы вы получили удовольствие, нашли полезные идеи и/или вдохновение для себя.
-Читайте, спорьте со мной, пишите что-нибудь получьше\\
-Главное: не останавливайтесь!\\[1.5em]
-Видео игры были ошибкой, аниме никогда не станет реальностью, ты никогда не станешь кавайной тянкой. Экономика в огне. Лучше уже не будет. Мы все умрем. НЯ!\\[1.5em]
-P.S. У меня в детстве была Dendy. Голубые ежи и их любители - нам не по пути.
+\include{chapters/ch00_intro}
 
-\chapterendimage{pictures/bane_head.png}
-% ----------------
+\part{Пространство, Ритм и Левел-Дизайн}
+\include{chapters/ch01_start_wall_and_room}
+\include{chapters/ch02_valve_5_layers}
+\include{chapters/ch03_55_gameplay_beats}
+\include{chapters/ch04_ld_pipeline_steve_lee}
+\include{chapters/ch05_ld_blocks_exploration_combat}
 
-% Первая нумерованная глава (Претензия 1)
-\chapter{Никто не начинает с начала}
+\part{Геймплей, Пазлы и Системы}
+\include{chapters/ch06_frameworks_loops_ai}
+\include{chapters/ch07_puzzles_and_platforms}
+\include{chapters/ch08_systems_and_triz}
 
-% --- ЦИТАТА ---
-\begin{quote}
-    \textit{\textbf{№14 «Блокаут должен работать, а не быть красивым.}\\...\\ Не нужно заморачиваться над оформлением, его все равно переделают художники. Лучше поработать над тем, чтобы блокаут можно было пройти, да еще без лишних подсказок или читов. Это даст больше представления о планируемом игровом опыте.»}
+\part{Режиссура, Нарратив и Тон}
+\include{chapters/ch09_interactive_directing_mvd}
+\include{chapters/ch10_story_formulas_lynch_propp}
+\include{chapters/ch11_genres_horror_comedy}
 
-    \begin{flushright}
-        --- Василий Скобелев, \textbf{«Левел-дизайн хорошего тона»}
-    \end{flushright}
-\end{quote}
-% --------------
-В корне не согласен с подобным утрерждением. Новичками надо немедленно увидеть что-то красивое для поднятия самооценки.
-К тому же, сделать изначально красиво не так уж и сложно, если следовать определенным правилам.\\
-Когда я только начинал создавать свои первые карты, я не мог увидеть красоту за простыми фигурами, покрашенными в оранжевый или серый цвет.\\
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[htbp]
-    \centering
-    % Подставьте имя вашего файла. width=0.8\textwidth сделает картинку на 80% ширины текста
-    \includegraphics[width=0.8\textwidth]{pictures/019-guide-blocktober-01.jpg}
+\part{Производство, Качество и Маркетинг}
+\include{chapters/ch12_gdd_testing_postmortems}
+\include{chapters/ch13_management_soviet_quality}
+\include{chapters/ch14_indie_marketing}
 
-    % Подпись под картинкой
-    \caption{\href{https://worldofleveldesign.com/categories/level_design_tutorials/guide-to-blocktober.php}{Guide to Blocktober (World of Level Design)}}
+\part{Кодекс Ремесленника}
+\include{chapters/ch15_100_rules}
 
-    % Ярлык для ссылок в тексте
-    \label{fig:https://worldofleveldesign.com/categories/level_design_tutorials/guide-to-blocktober.php}
-\end{figure}\\
-% -------------------------------
-Ни у Кадикова, ни у Скобелева, ни у других я так и не нашел главу
-посвященную первому дню работы.\\
-Как именно создать не просто пол да четыре стены, а что-то прикольное, на что можно будет смотреть в первые недели, пока превыкаешь к работе в редакторе,
-разбираешься с инструментарием и ищешь подходящие туториалы.\\[1.5em]
-Вот вы загрузили приглянувшийся редактор, примерно поняли как он работает, (желательно) накатили несколько ассет паков с ассетами, текстурами и тд.\\
-Как быть дальше?!\\
-(Если нет ассетов, то далее я покажу даже еще более простой способ)
-% -------------------------------
-\section{Создайте простую стенку}
-Мы начнем с самой простой стенки и постепенно начнем увеличивать ее детализацию.
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[H] % [H] жестко фиксирует картинку прямо под текстом
-    \centering
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_00.png}
-    \caption{Простая бетонная стенка}
-    \label{fig:wall_00}
-\end{figure}
-% -------------------------------
-\newpage % <--- Эта команда перенесет всё, что ниже, на новую страницу
-\section{Разделите стенку на 2 части}
-Далее мы разделим стену на две части: \textit{нижнюю и верхнюю}. Верхнюю оставим как есть, а нижнюю покрасим в новый цвет.
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_01.png}
-    \caption{Теперь у нас есть нижняя часть и верхняя}
-    \label{fig:wall_01} % Изменен ярлык!
-\end{figure}
-% -------------------------------
-
-\section{Выпуклости и впуклости}
-Добавьте колонны и "утопите" (либо наоборот) двери и другие элементы. Пусть стена больше не будет 100\% плоской.
-Всегда делайте геометрический проход. Каждый отдельный элемент (двери, окна, обрамления) должны либо выпячиваться, либо вдавливаться в стену.
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_02.png}
-    \caption{Стенка с добавленным рельефом}
-    \label{fig:wall_02} % Изменен ярлык!
-\end{figure}
-% -------------------------------
-
-\section{Декали}
-Далее добавляем декали: граффити, знаки, визуальные разрушения, ржавчина, поддеки. Все, что есть
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_03.png}
-    \caption{Готовая стенка для тестового полигона}
-    \label{fig:wall_03} % Изменен ярлык!
-\end{figure}
-% -------------------------------
-
-\section{Дополнительные ассеты}
-Это могут быть провода, бочки, электрощитки, мусор. Все в таком духе.
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[htbp]
-    \centering
-    % Подставьте имя вашего файла. width=0.8\textwidth сделает картинку на 80% ширины текста
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_04.png}
-
-    % Подпись под картинкой
-    \caption{Простая бетонная стенка}
-
-    % Ярлык для ссылок в тексте (теперь не пустой!)
-    \label{fig:wall_00}
-\end{figure}
-% -------------------------------
-
-\section{ОПЦИОНАЛЬНО: ландшафт}
-Если дело пойдет хорошо, то можно немного позабавиться с ландшафтом. Метод тот же самый:
-сперва простая геометрия, потом делим на разные части, превращаем в displacement (если есть такая функция), текстурируем по разному, добавляем травы, мусора и
-всего прочего.
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[htbp]
-    \centering
-    % Подставьте имя вашего файла. width=0.8\textwidth сделает картинку на 80% ширины текста
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_05.png}
-
-    % Подпись под картинкой
-    \caption{Простая бетонная стенка}
-
-    % Ярлык для ссылок в тексте (теперь не пустой!)
-    \label{fig:wall_00}
-\end{figure}
-% -------------------------------
-
-\section{Отдыхайте!}
-Не надо себя пытать и заставлять работать через силу. Справились с заданием: отдохните! Прогуляйтесь. Полностью отбросьте все в сторону.
-Если вас зацепит, то вы будете возвращаться в редактор снова и снова и с каждым разом будете добиваться все более солидных результатов.
-
-% --- ВСТАВКА КАРТИНКИ В ТЕКСТ ---
-\begin{figure}[htbp]
-    \centering
-    % Подставьте имя вашего файла. width=0.8\textwidth сделает картинку на 80% ширины текста
-    \includegraphics[width=0.8\textwidth]{pictures/Blockout_wall_06.png}
-
-    % Подпись под картинкой
-    \caption{Простая бетонная стенка}
-
-    % Ярлык для ссылок в тексте (теперь не пустой!)
-    \label{fig:wall_00}
-\end{figure}
-% -------------------------------
-
-Продолжение вашего текста начинается здесь, сразу под картинкой, без всяких дополнительных слешей.
+\part{Библиотека и Источники}
+\include{chapters/ch16_books_to_read}
+\include{chapters/ch17_references}
 
 \end{document}
