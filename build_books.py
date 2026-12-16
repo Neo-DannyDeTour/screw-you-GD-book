@@ -157,7 +157,7 @@ def prepare_digital_images() -> dict[str, Path]:
         dst_eb.parent.mkdir(parents=True, exist_ok=True)
         if not dst_eb.exists() or dst_eb.stat().st_mtime < src.stat().st_mtime:
             with Image.open(src) as im:
-                max_w = 1200 if src.name != "Book_Cover.png" else 1400
+                max_w = 1200 if src.name != "Screw_You_GD_NEW_Cover.jpeg" else 1400
                 if im.width > max_w:
                     new_h = int(im.height * (max_w / im.width))
                     im = im.resize((max_w, new_h), Image.Resampling.LANCZOS)
@@ -762,7 +762,7 @@ def _run_calibre(args: list[str], label: str) -> None:
 def build_ebooks(ebook_img_map: dict[str, Path], formats: list[str]) -> list[Path]:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     html_path = build_ebook_html(ebook_img_map)
-    cover_path = ebook_img_map.get("pictures/Book_Cover.png", PICTURES_RAW / "Book_Cover.png")
+    cover_path = ebook_img_map.get("pictures/Screw_You_GD_NEW_Cover.jpeg", PICTURES_RAW / "Screw_You_GD_NEW_Cover.jpeg")
     epub_path = DIST_DIR / "Hamskiy_GD.epub"
     outputs: list[Path] = []
 
