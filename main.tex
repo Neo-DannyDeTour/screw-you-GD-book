@@ -1,28 +1,121 @@
-\documentclass[12pt]{book}
+% --- ПАРАМЕТРЫ СБОРКИ (переопределяются из build_books.py) ---
+% \booksize: a4 | a5
+% \booktheme: light | dark
+% \bookdyslexia: 0 | 1
+\providecommand{\booksize}{a4}
+\providecommand{\booktheme}{light}
+\providecommand{\bookdyslexia}{0}
+
+\makeatletter
+\newcommand{\bookptsize}{12pt}
+\def\@tmpa{a5}
+\ifx\booksize\@tmpa
+    \def\@tmpb{1}
+    \ifx\bookdyslexia\@tmpb
+        \renewcommand{\bookptsize}{11pt}
+    \else
+        \renewcommand{\bookptsize}{10pt}
+    \fi
+\fi
+\makeatother
+
+\documentclass[\bookptsize]{book}
 
 % --- НАСТРОЙКА ШРИФТОВ И ЯЗЫКА ---
-\usepackage[T1,T2A]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifpdftex
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+\else
+    \usepackage{fontspec}
+    \defaultfontfeatures{Ligatures=TeX}
+\fi
 \usepackage[english,russian]{babel}
 \usepackage{xcolor} % Пакет для работы с цветами
 \usepackage{float}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{setspace}
+\usepackage{ragged2e}
 
 % Пакеты для форматирования и графики
 \usepackage{geometry}
-\geometry{a4paper, margin=1in}
+\makeatletter
+\def\@tmpa{a5}
+\ifx\booksize\@tmpa
+    \geometry{a5paper, inner=14mm, outer=14mm, top=16mm, bottom=18mm}
+\else
+    \geometry{a4paper, margin=1in}
+\fi
+\makeatother
 \usepackage{graphicx}
 \usepackage{tikz}
 
+% --- ШРИФТЫ (XeLaTeX / LuaLaTeX) ---
+\ifpdftex\else
+    \makeatletter
+    \def\@tmpd{1}
+    \ifx\bookdyslexia\@tmpd
+        \setmainfont{Inter}[LetterSpace=4.0, Scale=0.95]
+        \setsansfont{Inter}[LetterSpace=4.0, Scale=0.95]
+        \setmonofont{DejaVu Sans Mono}[Scale=0.88]
+    \else
+        \setmainfont{DejaVu Serif}[Scale=0.92]
+        \setsansfont{Inter}[Scale=0.95]
+        \setmonofont{DejaVu Sans Mono}[Scale=0.88]
+    \fi
+    \makeatother
+\fi
+
+% --- ЦВЕТОВЫЕ СХЕМЫ (Light / Soft Dark #121212) ---
+\makeatletter
+\def\@tmpt{dark}
+\ifx\booktheme\@tmpt
+    \definecolor{bookbg}{HTML}{121212}
+    \definecolor{bookfg}{HTML}{E6E6E6}
+    \definecolor{booklink}{HTML}{E6E6E6}
+    \definecolor{bookurl}{HTML}{64B5F6}
+    \definecolor{sketchpaper}{HTML}{1E1E1E}
+    \definecolor{sketchborder}{HTML}{8A8478}
+    \definecolor{sketchaccent}{HTML}{E07A5F}
+    \pagecolor{bookbg}
+    \color{bookfg}
+\else
+    \definecolor{bookbg}{HTML}{FFFFFF}
+    \definecolor{bookfg}{HTML}{111111}
+    \definecolor{booklink}{HTML}{000000}
+    \definecolor{bookurl}{HTML}{0055CC}
+    \definecolor{sketchpaper}{HTML}{FAF6EC}
+    \definecolor{sketchborder}{HTML}{7A7468}
+    \definecolor{sketchaccent}{HTML}{C65D47}
+\fi
+\makeatother
+
+% --- ДОСТУПНОСТЬ (Dyslexia / Low-Vision) ---
+\makeatletter
+\def\@tmpd{1}
+\ifx\bookdyslexia\@tmpd
+    \setstretch{1.4}
+    \setlength{\parskip}{0.65em}
+    \setlength{\parindent}{0pt}
+    \RaggedRight
+\fi
+\makeatother
+
 \usepackage{hyperref} % Пакет для создания ссылок (подключается после float/geometry)
 
-% Настройка гиперссылок (убираем рамки, делаем аккуратные цвета)
+% Настройка гиперссылок и PDF-метаданных
 \hypersetup{
-    colorlinks=true, % Включаем цветной текст вместо рамок
-    linkcolor=black, % Цвет внутренних ссылок (например, Содержание останется черным)
-    urlcolor=blue    % Цвет ссылок на интернет-страницы (можно заменить на red или cyan)
+    colorlinks=true,
+    linkcolor=booklink,
+    urlcolor=bookurl,
+    citecolor=bookurl,
+    pdftitle={Хамский Гейм-Дизайн},
+    pdfauthor={DannyDeTour},
+    pdflang={ru},
+    bookmarksopen=true,
+    bookmarksnumbered=true
 }
 
 % Команда для вставки картинки в конце главы
@@ -31,15 +124,10 @@
     \begin{center}
         % Задаем точный максимальный размер 64x64 пикселя.
         % keepaspectratio гарантирует, что картинка не сплющится, если она изначально не квадратная.
-        \includegraphics[width=64px, height=64px, keepaspectratio]{#1}
+        \includegraphics[width=48pt, height=48pt, keepaspectratio]{#1}
     \end{center}
     \newpage % Переход на новую страницу
 }
-
-% Цвета для эскизных заглушек иллюстраций
-\definecolor{sketchpaper}{HTML}{FAF6EC}
-\definecolor{sketchborder}{HTML}{7A7468}
-\definecolor{sketchaccent}{HTML}{C65D47}
 
 % Команда для вставки широких полос геймплейных битов (с эскизной заглушкой для незавершённых полос)
 \newcommand{\beatfigure}[4][1.0\textwidth]{%
@@ -56,7 +144,7 @@
                 \draw[sketchborder, line width=0.5pt] (0.68\textwidth, 0.75cm) rectangle (0.96\textwidth, 3.30cm);
                 \draw[->, sketchaccent, line width=1.1pt] (0.315\textwidth, 2.02cm) -- (0.350\textwidth, 2.02cm);
                 \draw[->, sketchaccent, line width=1.1pt] (0.640\textwidth, 2.02cm) -- (0.675\textwidth, 2.02cm);
-                \node[sketchborder, font=\small\itshape] at (0.495\textwidth, 0.38cm)
+                \node[sketchborder, font=\footnotesize\itshape, text width=0.92\textwidth, align=center] at (0.495\textwidth, 0.38cm)
                     {Иллюстрация в работе (3-кадровая изометрическая раскадровка)};
             \end{tikzpicture}%
         }%
@@ -77,6 +165,7 @@
 \date{\today} % Babel автоматически переведет дату (например, "13 мая 2026 г.")
 
 \begin{document}
+\color{bookfg}
 
 % --- COVER PAGE (TIKZ FIX) ---
 \hypersetup{pageanchor=false}

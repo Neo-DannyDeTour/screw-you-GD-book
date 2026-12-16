@@ -1,0 +1,125 @@
+/* Theme-agnostic semantic stylesheet for reflowable e-books (EPUB/AZW3/MOBI).
+ * Intentionally omits background and foreground colors so reader apps can switch
+ * freely between Light, Sepia, and Dark/OLED modes without inverting images. */
+
+body {
+    line-height: 1.55;
+    margin: 0.8em;
+}
+
+h1.part {
+    text-align: center;
+    margin-top: 3em;
+    margin-bottom: 1.5em;
+    font-size: 1.6em;
+    page-break-before: always;
+}
+
+h2.chapter {
+    margin-top: 1.8em;
+    margin-bottom: 1em;
+    font-size: 1.4em;
+    page-break-before: always;
+}
+
+h3 {
+    margin-top: 1.4em;
+    margin-bottom: 0.5em;
+    font-size: 1.15em;
+}
+
+h4, h5 {
+    margin-top: 1.1em;
+    margin-bottom: 0.4em;
+    font-size: 1.02em;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.7em;
+    text-indent: 1.2em;
+}
+
+h1 + p, h2 + p, h3 + p, h4 + p, blockquote p, li p, td p, th p, figcaption {
+    text-indent: 0;
+}
+
+blockquote {
+    margin: 1em 1.2em;
+    padding-left: 0.9em;
+    border-left: 2px solid currentColor;
+    font-style: italic;
+}
+
+.flushright {
+    text-align: right;
+    font-style: italic;
+    margin-top: -0.4em;
+    margin-bottom: 1em;
+    text-indent: 0;
+}
+
+ul, ol {
+    margin: 0.6em 0 0.8em 1.4em;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 0.35em;
+}
+
+figure {
+    margin: 1.2em 0;
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+figcaption {
+    font-size: 0.9em;
+    font-style: italic;
+    margin-top: 0.45em;
+    opacity: 0.85;
+}
+
+.chapter-end-icon {
+    text-align: center;
+    margin: 2em 0 1em 0;
+    text-indent: 0;
+}
+
+.chapter-end-icon img {
+    width: 64px;
+    height: auto;
+    display: inline-block;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.92em;
+}
+
+th, td {
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    padding: 0.45em 0.5em;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font-weight: bold;
+}
+
+code {
+    font-family: monospace;
+    font-size: 0.92em;
+}
