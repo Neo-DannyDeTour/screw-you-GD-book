@@ -1,0 +1,384 @@
+% Пятая нумерованная глава (Претензия 5)
+\chapter[Доказательство КГБ: Journey]{Доказательство работы КГБ: разбор Journey}
+\label{ch:ch03c_kgb_proof_journey}
+
+% --- ВВОДНАЯ ЧАСТЬ ---
+В предыдущей главе я показал, как работает Кинематографичная Геймплейная База (\textbf{КГБ}) в AAA-играх --- на примере \textit{Half-Life~2: Episode One}. А что насчёт таких небольших игр, как \textit{Journey}?
+
+А примерно то же самое, только количество геймплейных моментов на главу меньше в 3--5~раз.
+
+\textbf{Краткая справочка:} в попытке понять, почему \textit{Half-Life~2} является такой культовой игрой, я начал смотреть прохождения на YouTube, записал все сколько-нибудь заметные моменты и собрал их в единую систему (см. главу~3, а также \href{https://dtf.ru/games/2847060-kinematografichnaya-geimpleinaya-baza}{оригинальную заметку на DTF}). Получилось 55~геймплейных моментов: 20--25~моментов (расположенных в псевдослучайном порядке) на главу. Из таких вот «кубиков» и собираются игры (FPS и TPS в первую очередь). И не важно, говорим ли мы о супер-пупер блокбастере про геноцид инопланетян или о медитативной игре о человечке с шарфом.
+
+Так как Карл Поппер говорил: \textit{«научная теория не может быть принципиально неопровержимой»}, я начал искать примеры, где моя теория работать либо не будет вообще, либо будет работать с условностями. \textit{Journey} --- пример последнего. В игре встречаются геймплейные моменты из моего списка, но в куда меньшем количестве на главу, чем в \textit{Half-Life~2}.
+
+На данный момент Геймплейная База делится на 5~частей:
+\begin{enumerate}[leftmargin=*, itemsep=0.25em]
+    \item \textbf{Кинематографичная:} 20--25~моментов на главу. Как в \textit{Half-Life}, \textit{Half-Life~2}, \textit{Half-Life: Alyx}.
+    \item \textbf{Атмосферная:} 5--10~моментов на главу. \textit{Journey} --- одна из них.
+    \item \textbf{Системная / Процесс:} на раннем этапе разработки. Это все ваши \textit{Deus Ex}, \textit{Satisfactory}, \textit{Hitman}, выживачи и т.~д. Игрока забрасывают на локацию, дают задачи и некоторое количество инструментов. Дальше ты сам с усам. В принципе, такие игры тоже можно закинуть в «атмосферные»: стелс + лор + собирательство (скорее даже клептомания) + задачи (главные и второстепенные) + форки --- 5~моментов не просто на главу, а на всю игру целиком. Посмотрим. Надо копать дальше.
+    \item \textbf{Концентрация на одном моменте:} ходьба (\textit{Proteus}, \textit{The Path}), пазлы (\textit{Portal}), комната-ловушка (\textit{Last Labyrinth}).
+    \item \textbf{Список возможностей:} вы создаёте идею (\textit{Baba is You}, в которой вы управляете игровой логикой) и затем развиваете эту идею, пока хватает возможностей, знаний и ресурсов (\textit{Baba} становится стеной, вы можете проходить сквозь стены, касание камня приносит победу и т.~д.).
+\end{enumerate}
+
+Есть ещё AAA-вариант: идёшь вперёд, поднимаешь пушку, стреляешь, нажимаешь кнопку, смотришь катсцену. Повторяешь 100500~раз. Терпеть не могу. Стремлюсь уничтожить.
+
+Над квестами, стратегиями, пазлами, визуальными новеллами и т.~д. и т.~п. надо работать отдельно. Я поклонник FPS и TPS в первую очередь. Я хочу создать понятный алгоритм и теорию, по которой можно будет собирать крутые экшончики.
+
+Весь разбор ниже опирается на полное прохождение \href{https://www.youtube.com/watch?v=rzsJ6iyJeu0}{\textit{Journey --- Full Walkthrough}}. В квадратных скобках после каждого бита даны его ориентиры в каталоге КГБ (см. главу~3).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{pictures/journey/cover.jpg}
+    \caption{\textit{Journey}: проверка работы КГБ на медитативной игре без оружия.}
+    \label{fig:journey_cover}
+\end{figure}
+
+\section{ЛВЛ-01}
+
+\noindent\textbf{\#1 · 0:00} --- \textbf{катсцена} [Бит №4]. Музыка играет. Пески. Какие-то надгробия. Просыпаемся мы.
+
+В начале игры очень важно расставить ключи к пониманию всей истории, чтобы в конце игроки удивлялись тому, как маленькие, «неважные» детали из первого акта играют ключевую роль в третьем.
+
+Мой любимый пример: Сид и его лупа из \textit{Toy Story}. В начале второго акта Сид чуть не прожигает дыру на лбу Вуди, а в третьем акте Вуди использует эффект линзы от шлема База, чтобы зажечь ракету и вернуться к Энди.
+
+\textit{Die Hard:} дело разворачивается на Рождество. Узнав, что у Джона почти не осталось патронов, он использует рождественские скотчи и обои, чтобы приклеить пистолет к спине. Также ракетницу террористов показывают в начале операции.
+
+\textit{Dark Knight:} Джокер берёт дробовик у банкира в начале, а потом заявляется с ним на вечеринку Уэйна. Или когда Чеченец приходит к Джокеру, он приводит с собой собак. Джокер в конце использует их против Бэтса. Само ограбление --- это тоже огромный ключ к пониманию Джокера. Он настраивает всех против всех: одних криминальных авторитетов против других; Бэтса против Дента; Бэтса против Готэма.
+
+\noindent\textbf{\#2 · 1:15} --- \textbf{туториал + идём вперёд} [Биты №1, №5]. Учимся ходить и посылать сигналы.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_001.jpg}
+    \caption{Моменты \#1 (0:00) и \#2 (1:15).}
+    \label{fig:journey_strip_001}
+\end{figure}
+
+\noindent\textbf{\#3 · 2:00} --- \textbf{задача} [Бит №47]. Добраться до вершины.
+
+\noindent\textbf{\#4 · 2:20} --- \textbf{новая механика} [Бит №9]. Скользим по песку.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_002.jpg}
+    \caption{Моменты \#3 (2:00) и \#4 (2:20).}
+    \label{fig:journey_strip_002}
+\end{figure}
+
+\noindent\textbf{\#5 · 3:05} --- \textbf{коллекционирование} [Бит №37]. Надо собрать эти летающие шарфики.
+
+\noindent\textbf{\#6 · 4:30} --- \textbf{опциональный контент} [Бит №29]. Можно отклоняться от главного пути, чтобы найти дополнительную информацию.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_003.jpg}
+    \caption{Моменты \#5 (3:05) и \#6 (4:30).}
+    \label{fig:journey_strip_003}
+\end{figure}
+
+\noindent\textbf{\#7 · 5:30} --- \textbf{задача} [Бит №47]. Собрать иероглифы и выпустить шарфы.
+
+\noindent\textbf{\#8 · 6:45} --- \textbf{катсцена} [Бит №4]. С помощью шарфов эти люди построили огромную цивилизацию.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_004.jpg}
+    \caption{Моменты \#7 (5:30) и \#8 (6:45).}
+    \label{fig:journey_strip_004}
+\end{figure}
+
+Такие истории легко создаются с помощью \textbf{списка возможностей}:
+
+\textit{Люди нашли ресурс $\rightarrow$ люди построили ништяки $\rightarrow$ НО они решили не останавливаться и продолжали строить, пока не наступил полярный и пушистый $\rightarrow$ все умерли.}
+
+Вы сами можете поэкспериментировать с разными предпосылками:
+\begin{itemize}[leftmargin=*, itemsep=0.25em]
+    \item \textbf{2~человека на маяке.} Они либо убьют друг друга, либо побратаются, либо погибнут в битве против человекоядных русалок.
+    \item \textbf{Надо пойти туда} $\rightarrow$ там живёт Царевна $\rightarrow$ Царевна от вас что-то хочет $\rightarrow$ идём ещё куда-то $\rightarrow$ там у всех свои закидоны $\rightarrow$ дальше по настроению.
+    \item \textbf{Надо вернуться обратно} $\rightarrow$ читайте \textit{«Одиссею»} для вдохновения. Даже если вы и вернётесь обратно, перерезать ещё голов придётся порядочно.
+\end{itemize}
+
+Постоянно говорите себе \textit{«НО ПОТОМ...»}, держите в кадре 3+~сторон конфликта, а после окончания написания первого черновика вернитесь в самое начало и расставьте в начале отсылки к будущим событиям.
+
+\section{ЛВЛ-02}
+
+\noindent\textbf{\#9 · 8:45} --- \textbf{петля / спираль / хаб + задача} [Биты №7, №47]. Мы можем спокойно идти куда вздумается. Наша задача --- построить мост.
+
+\noindent\textbf{\#10 · 11:45} --- \textbf{опциональный контент} [Бит №29]. Шарфики, иероглифы, мурал.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_005.jpg}
+    \caption{Моменты \#9 (8:45) и \#10 (11:45).}
+    \label{fig:journey_strip_005}
+\end{figure}
+
+\noindent\textbf{\#11 · 14:40} --- \textbf{новая механика} [Бит №9]. На коврах можно летать быстрее.
+
+\noindent\textbf{\#12 · 15:20} --- \textbf{катсцена} [Бит №4].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_006.jpg}
+    \caption{Моменты \#11 (14:40) и \#12 (15:20).}
+    \label{fig:journey_strip_006}
+\end{figure}
+
+\section{ЛВЛ-03}
+
+\noindent\textbf{\#13 · 18:05} --- \textbf{новый персонаж} [Бит №15]. Воздушный змей.
+
+\noindent\textbf{\#14 · 19:25} --- \textbf{идём вперёд + опциональный контент} [Биты №5, №29]. Иероглиф + освобождаем больше змеев.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_007.jpg}
+    \caption{Моменты \#13 (18:05) и \#14 (19:25).}
+    \label{fig:journey_strip_007}
+\end{figure}
+
+\noindent\textbf{\#15 · 21:05} --- \textbf{мурал (сюжет / лор)} [Бит №2].
+
+\noindent\textbf{\#16 · 21:50} --- \textbf{активность на фоне} [Бит №49]. Падающая звезда.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_008.jpg}
+    \caption{Моменты \#15 (21:05) и \#16 (21:50).}
+    \label{fig:journey_strip_008}
+\end{figure}
+
+\noindent\textbf{\#17 · 22:21} --- \textbf{апгрейд} [Бит №9]. Шарфики позволяют вам дольше находиться в воздухе.
+
+\noindent\textbf{\#18 · 24:00} --- \textbf{коллекционирование} [Бит №37].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_009.jpg}
+    \caption{Моменты \#17 (22:21) и \#18 (24:00).}
+    \label{fig:journey_strip_009}
+\end{figure}
+
+\noindent\textbf{\#19 · 24:50} --- \textbf{мурал (сюжет / лор)} [Бит №2].
+
+\noindent\textbf{\#20 · 26:10} --- \textbf{новая механика} [Бит №9]. На змеях можно летать.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_010.jpg}
+    \caption{Моменты \#19 (24:50) и \#20 (26:10).}
+    \label{fig:journey_strip_010}
+\end{figure}
+
+\noindent\textbf{\#21 · 28:00} --- \textbf{смена атмосферы} [Бит №17]. Песчаная буря.
+
+\noindent\textbf{\#22 · 29:30} --- \textbf{катсцена} [Бит №4].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_011.jpg}
+    \caption{Моменты \#21 (28:00) и \#22 (29:30).}
+    \label{fig:journey_strip_011}
+\end{figure}
+
+\section{ЛВЛ-04}
+
+\noindent\textbf{\#23 · 31:15} --- \textbf{смена жанра} [Бит №18]. Вместо размеренного исследования у нас теперь гонка.
+
+\noindent\textbf{\#24 · 31:35} --- \textbf{коллекционирование} [Бит №37]. Не забываем коллекционировать иероглифы...
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_012.jpg}
+    \caption{Моменты \#23 (31:15) и \#24 (31:35).}
+    \label{fig:journey_strip_012}
+\end{figure}
+
+\noindent\textbf{\#25 · 32:34} --- \textbf{...и шарфы...} [Бит №37].
+
+\noindent\textbf{\#26 · 33:00} --- \textbf{...и муралы} [Биты №2, №37].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_013.jpg}
+    \caption{Моменты \#25 (32:34) и \#26 (33:00).}
+    \label{fig:journey_strip_013}
+\end{figure}
+
+\noindent\textbf{\#27 · 35:20} --- \textbf{предзнаменование (будущих событий / локаций)} [Бит №32]. Очень красивая композиция. А также очередное упоминание будущих событий и локаций.
+
+\noindent\textbf{\#28 · 36:50} --- \textbf{катсцена} [Бит №4].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_014.jpg}
+    \caption{Моменты \#27 (35:20) и \#28 (36:50).}
+    \label{fig:journey_strip_014}
+\end{figure}
+
+\section{ЛВЛ-05}
+
+\noindent\textbf{\#29 · 38:25} --- \textbf{смена атмосферы} [Бит №17]. Темно и страшно.
+
+\noindent\textbf{\#30 · 39:10} --- \textbf{идём вперёд} [Бит №5].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_015.jpg}
+    \caption{Моменты \#29 (38:25) и \#30 (39:10).}
+    \label{fig:journey_strip_015}
+\end{figure}
+
+\noindent\textbf{\#31 · 40:50} --- \textbf{новая механика} [Бит №9]. Появляются медузы. На них можно прыгать высоко.
+
+\noindent\textbf{\#32 · 42:05} --- \textbf{Внезапно! Новый враг} [Биты №26, №15].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_016.jpg}
+    \caption{Моменты \#31 (40:50) и \#32 (42:05).}
+    \label{fig:journey_strip_016}
+\end{figure}
+
+\noindent\textbf{\#33 · 42:55} --- \textbf{смена жанра} [Бит №18]. Игра превращается в самый настоящий хоррор. Не забываем собирать иероглифы и муралы.
+
+\noindent\textbf{\#34 · 46:20} --- \textbf{катсцена} [Бит №4].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_017.jpg}
+    \caption{Моменты \#33 (42:55) и \#34 (46:20).}
+    \label{fig:journey_strip_017}
+\end{figure}
+
+\section{ЛВЛ-06}
+
+\noindent\textbf{\#35 · 48:00} --- \textbf{спираль} [Бит №7]. Нам надо забраться выше.
+
+\noindent\textbf{\#36 · 49:20} --- \textbf{коллекционирование} [Бит №37].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_018.jpg}
+    \caption{Моменты \#35 (48:00) и \#36 (49:20).}
+    \label{fig:journey_strip_018}
+\end{figure}
+
+Поднимаясь всё выше и выше, наши возможности передвижения расширяются. Возвращаются все механики, с которыми мы повстречались до сих пор: ковры, змеи, медузы. Посмотрите, как выстроена 5-ступенчатая эскалация движения:
+\begin{enumerate}[leftmargin=*, itemsep=0.2em]
+    \item на первом уровне мы просто ходим;
+    \item затем мы парим в воздухе;
+    \item медузы;
+    \item гигантский змей;
+    \item ковёр.
+\end{enumerate}
+
+\noindent\textbf{\#37 · 52:35} --- \textbf{новый персонаж} [Бит №15]. Гигантский змей.
+
+\noindent\textbf{\#38 · 55:00} --- \textbf{катсцена} [Бит №4].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_019.jpg}
+    \caption{Моменты \#37 (52:35) и \#38 (55:00).}
+    \label{fig:journey_strip_019}
+\end{figure}
+
+\section{ЛВЛ-07}
+
+\noindent\textbf{\#39 · 57:00} --- \textbf{смена атмосферы} [Бит №17]. Снег.
+
+\noindent\textbf{\#40 · 57:44} --- \textbf{напоминание + идём вперёд} [Биты №33, №5]. Монстр из пещеры всё ещё рядом.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_020.jpg}
+    \caption{Моменты \#39 (57:00) и \#40 (57:44).}
+    \label{fig:journey_strip_020}
+\end{figure}
+
+\noindent\textbf{\#41 · 58:30} --- \textbf{новая механика + от укрытия к укрытию} [Биты №9, №19]. Буря.
+
+\noindent\textbf{\#42 · 1:02:10} --- \textbf{отберите что-то у игрока} [Бит №11]. Мы больше не можем быстро передвигаться по уровню.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_021.jpg}
+    \caption{Моменты \#41 (58:30) и \#42 (1:02:10).}
+    \label{fig:journey_strip_021}
+\end{figure}
+
+\noindent\textbf{\#43 · 1:02:32} --- \textbf{коллекционирование} [Бит №37].
+
+\noindent\textbf{\#44 · 1:04:22} --- \textbf{смена жанра} [Бит №18]. Теперь это стелс.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_022.jpg}
+    \caption{Моменты \#43 (1:02:32) и \#44 (1:04:22).}
+    \label{fig:journey_strip_022}
+\end{figure}
+
+\noindent\textbf{\#45 · 1:08:38} --- \textbf{напоминание} [Бит №33]. По этим водорослям можно взбираться наверх.
+
+\noindent\textbf{\#46 · 1:09:25} --- \textbf{напоминание + от укрытия к укрытию} [Биты №33, №19]. Буря.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_023.jpg}
+    \caption{Моменты \#45 (1:08:38) и \#46 (1:09:25).}
+    \label{fig:journey_strip_023}
+\end{figure}
+
+\noindent\textbf{\#47 · 1:14:32} --- \textbf{катсцена} [Бит №4].
+
+\section{ЛВЛ-08}
+
+\noindent\textbf{\#48 · 1:15:35} --- \textbf{смена атмосферы} [Бит №17]. Всё теперь очень яркое и позитивное.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_024.jpg}
+    \caption{Моменты \#47 (1:14:32, ЛВЛ-07) и \#48 (1:15:35, ЛВЛ-08).}
+    \label{fig:journey_strip_024}
+\end{figure}
+
+\noindent\textbf{\#49 · 1:17:30} --- \textbf{новая механика} [Бит №9]. Мы теперь можем летать совершенно спокойно.
+
+\noindent\textbf{\#50 · 1:19:05} --- \textbf{двигаемся вперёд (финал / восхождение)} [Бит №5], используя все выученные приёмы.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pictures/journey/strips/strip_025.jpg}
+    \caption{Моменты \#49 (1:17:30) и \#50 (1:19:05).}
+    \label{fig:journey_strip_025}
+\end{figure}
+
+\section{Выводы}
+
+Таким образом, оказалось, что игры Valve и \textit{Journey} имеют под собой общую основу.
+
+Когда большие дяди в следующий раз вам будут показывать «увлекательные» геймплейные нарезки --- берите КГБ и смотрите, сколько моментов они реализовали на единицу времени. Это мой метод проверки на вшивость.
+
+Естественно, помните, что разрабы легко могут сделать пару действительно крутых моментов, показать их публике в качестве PR-материалов, а потом забить болт на остальную кампанию. Привет, \textit{Space Marine~2} («Ваха Марин~2»). Сплошь и рядом такое встречается в наши неспокойные дни.
+
+А если добавить к этому сухой остаток из моего более раннего англоязычного разбора \textit{Journey} (\href{https://dannydetour.wordpress.com/2022/03/19/from-art-to-formula-and-back-part-13/}{\textit{From Art to Formula (and Back) --- Part~13}}), получаются практичные правила для любой атмосферной игры с низкой плотностью битов:
+\begin{itemize}[leftmargin=*, itemsep=0.3em]
+    \item \textbf{Движение камеры для визуальной стимуляции.} Удачный пролёт или необычный угол камеры застревают в голове намертво и оживляют даже самую простую прогулку (вспомните хотя бы \href{https://www.youtube.com/watch?v=XdYwJPHFti8&t=7m45s}{знаменитый ракурс из \textit{Uncharted~2}}).
+    \item \textbf{Всегда видимый ориентир (landmark).} Игрок обязан в любой момент понимать, куда идти. Показывайте конечную цель снова и снова --- минимум раз за уровень --- и постоянно меняйте визуал, чтобы всегда было на что посмотреть.
+    \item \textbf{Опциональные пути, которые сходятся в центр.} Разбивайте траекторию на боковые ветки и тайники, но обязательно \href{https://www.youtube.com/watch?v=ftJX0brjUEE&t=8m14s}{сводите их обратно в общую магистраль} --- как в гоночном ЛВЛ-04, где куда бы вы ни свернули, в конце всё равно попадаете в один туннель.
+    \item \textbf{Список возможностей для базовой механики.} Если ваша игра про ходьбу, дайте разные скорости, анимации, скольжение, оптимизированные маршруты и постоянные итерации на уже знакомых приёмах. Даже финальные уровни должны давать новый опыт, а не просто повторять пройденное.
+    \item \textbf{Опциональные испытания и живой вызов.} Даже самая светлая и медитативная игра должна сохранять хотя бы минимальное трение и побочные цели для тех, кто любит вычищать всё до последнего секрета.
+    \item \textbf{Финал, собирающий всё вместе.} Концовка обязана объединять все выученные за игру механики --- либо через дополнительный скачок сложности, либо превращая финальный отрезок в яркую прогулку-триумф, как в ЛВЛ-08.
+\end{itemize}
+
+В качестве точки в этом разборе --- старая, но абсолютно точная цитата про суть ремесла:
+
+\begin{quote}
+    \textit{«...and you know the excuses of well I don't have a SGI machine and I don't have a you know 200~MHz Pentium, I mean you know understand what it means to make games and gameplay and study the great games --- study chess, study checkers, understand why there's as much technology in Street Fighter~2 as there is chess in Street Fighter~2. And those are the things I think that the game business really needs is people who understand gameplay. So I would say that learn what game making is, make sure you really want to make games, and then just find a way to get in and keep pushing --- and don't let anyone discourage you because it's certainly doable. As they say, if I did it, anybody can do it...»}
+
+    \smallskip
+    \textit{«...и отговорки типа „ну, у меня нет SGI-машины, и у меня нет пентиума на 200~МГц“ --- я имею в виду, что надо понять, что значит создавать игры и игровой процесс, и изучать великие игры. Изучать шахматы, изучать шашки, понимать, почему Street Fighter~2 объединяет в себе и технологии, и шахматы. Я думаю, что игровому бизнесу нужны люди, которые разбираются в игровом процессе. Поэтому я бы посоветовал вам научиться создавать игры, убедиться, что вы действительно хотите создавать игры, а затем просто найти способ войти в индустрию и продолжать продвигаться вперёд, не теряя времени. Не позволяй никому расстраивать вас, потому что это, безусловно, выполнимо. Как говорится, „если я это сделал, то любой может это сделать, так что...“»}
+\end{quote}
+
+Теперь мы увидели, как КГБ работает и в ураганном шутере, и в медитативной пустыне почти без слов. Остался последний, самый коварный стресс-тест: выдержит ли система полностью мирную, разговорную сюжетную сцену с нулём врагов --- музейный флешбэк из \textit{The Last of Us Part~II}.

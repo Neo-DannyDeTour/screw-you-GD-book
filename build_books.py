@@ -346,6 +346,9 @@ class LatexToHtml:
         self.html_dir = html_dir
         self.placeholder_rel = "pictures_ebook/beat_placeholder.png"
         self.chapter_num = 0
+        self.in_appendix = False
+        self.appendix_num = 0
+        self.enum_series: dict[str, int] = {}
         self.fig_num = 0
         self.table_num = 0
         self.labels: dict[str, str] = {}
@@ -461,8 +464,18 @@ class LatexToHtml:
 
     def _parse_list(self, body: str, ordered: bool) -> str:
         tag = "ol" if ordered else "ul"
-        # Strip optional enumitem args at start like [label=\arabic*.]
-        body = re.sub(r"^\s*\[[^\]]*\]", "", body, count=1)
+        opt_m = re.match(r"^\s*\[([^\]]*)\]", body)
+        series_name: Optional[str] = None
+        resume_name: Optional[str] = None
+        if opt_m:
+            opt_str = opt_m.group(1)
+            sm = re.search(r"\bseries=([A-Za-z0-9_-]+)", opt_str)
+            rm = re.search(r"\bresume\*?=([A-Za-z0-9_-]+)", opt_str)
+            if sm:
+                series_name = sm.group(1)
+            if rm:
+                resume_name = rm.group(1)
+            body = body[opt_m.end() :]
         # Split on top-level \item
         items: list[str] = []
         depth = 0
@@ -501,7 +514,14 @@ class LatexToHtml:
                 continue
             rendered = self.convert_blocks(item_s, wrap_single_p=False)
             li_html.append(f"<li>{rendered}</li>")
-        return f"<{tag}>\n" + "\n".join(li_html) + f"\n</{tag}>"
+        open_tag = f"<{tag}>"
+        if ordered and resume_name:
+            start_val = self.enum_series.get(resume_name, 0) + 1
+            open_tag = f'<ol start="{start_val}">'
+            self.enum_series[resume_name] = start_val + len(li_html) - 1
+        elif ordered and series_name:
+            self.enum_series[series_name] = len(li_html)
+        return f"{open_tag}\n" + "\n".join(li_html) + f"\n</{tag}>"
 
     def _parse_tabular(self, body: str) -> str:
         # Remove column spec {...}
@@ -630,7 +650,7 @@ class LatexToHtml:
 
             # Headings & block macros
             m_head = re.match(
-                r"\\(chapter|section|subsection|subsubsection|beatfigure|chapterendimage)(\*?)",
+                r"\\(chapterendimage|chapter|subsubsection|subsection|section|beatfigure)(\*?)(?![a-zA-Z])",
                 tex[i:],
             )
             if m_head:
@@ -640,9 +660,17 @@ class LatexToHtml:
                 flush_buf()
 
                 if cmd == "chapter":
-                    title, i = _read_brace_arg(tex, end_cmd)
+                    _, pos = _read_opt_arg(tex, end_cmd)
+                    title, i = _read_brace_arg(tex, pos)
                     if starred:
                         blocks.append(f'<h2 class="chapter">{self.convert_inline(title)}</h2>')
+                    elif self.in_appendix:
+                        self.appendix_num += 1
+                        letter = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ"[self.appendix_num - 1]
+                        blocks.append(
+                            f'<h2 class="chapter">Приложение {letter}. '
+                            f"{self.convert_inline(title)}</h2>"
+                        )
                     else:
                         self.chapter_num += 1
                         blocks.append(
@@ -651,15 +679,18 @@ class LatexToHtml:
                         )
                     continue
                 if cmd == "section":
-                    title, i = _read_brace_arg(tex, end_cmd)
+                    _, pos = _read_opt_arg(tex, end_cmd)
+                    title, i = _read_brace_arg(tex, pos)
                     blocks.append(f"<h3>{self.convert_inline(title)}</h3>")
                     continue
                 if cmd == "subsection":
-                    title, i = _read_brace_arg(tex, end_cmd)
+                    _, pos = _read_opt_arg(tex, end_cmd)
+                    title, i = _read_brace_arg(tex, pos)
                     blocks.append(f"<h4>{self.convert_inline(title)}</h4>")
                     continue
                 if cmd == "subsubsection":
-                    title, i = _read_brace_arg(tex, end_cmd)
+                    _, pos = _read_opt_arg(tex, end_cmd)
+                    title, i = _read_brace_arg(tex, pos)
                     blocks.append(f"<h5>{self.convert_inline(title)}</h5>")
                     continue
                 if cmd == "beatfigure":
@@ -716,7 +747,10 @@ def build_ebook_html(ebook_img_map: dict[str, Path]) -> Path:
     sections: list[str] = []
     part_num = 0
 
-    for m in re.finditer(r"\\(part|include)\{([^}]+)\}", doc_body):
+    for m in re.finditer(r"\\(part|include)\{([^}]+)\}|\\appendix(?![a-zA-Z])", doc_body):
+        if m.group(1) is None:
+            conv.in_appendix = True
+            continue
         kind, arg = m.group(1), m.group(2).strip()
         if kind == "part":
             part_num += 1
