@@ -4,10 +4,13 @@
 
 ## Основные архивы и экспорты автора
 
+- **Репозиторий `kgb-agent`:** https://github.com/Neo-DannyDeTour/kgb-agent
 - **Локальный экспорт WordPress (XML):** `/home/dkd/Downloads/dannydetour.WordPress.2026-12-13.xml`
 - **Блог WordPress:** https://dannydetour.wordpress.com
-- **Канал в Telegram:** https://t.me/s/dannydetour
+- **Канал в Telegram:** https://t.me/DannyDeTour (веб-зеркало: https://t.me/s/dannydetour)
 - **Профиль на DTF:** https://dtf.ru/id1755653
+- **Джордж Ритцер — «Макдональдизация общества 5» (`.fb2`):** локальная копия (`Макдональдизация общества 5 - Джордж Ритцер.fb2`, перенесено из `EXT256/2026/`)
+- **Google Doc «Player Agency» (авторский разбор + 3 ссылки DTF, Scott Rigby, Tim Cain, Warren Spector):** https://docs.google.com/document/d/ (сохранён в рабочих заметках)
 
 ## Папки Google Drive
 
